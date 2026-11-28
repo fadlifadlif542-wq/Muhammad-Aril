@@ -1,0 +1,310 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6f2;
+  color: #263b35;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 245px;
+  background: #193d38;
+  color: white;
+  padding: 25px 18px;
+}
+
+.sidebar h2 {
+  color: #dcebe0;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.sidebar p {
+  font-size: 10px;
+  color: #a9c5b7;
+  margin-bottom: 35px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar nav a {
+  color: #dcebe0;
+  padding: 13px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.sidebar nav a:hover {
+  background: #397b6b;
+  color: white;
+}
+
+/* CONTENT */
+
+.content {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 10px;
+}
+
+.topbar h2 {
+  color: #193d38;
+}
+
+/* DASHBOARD */
+
+.welcome {
+  background: linear-gradient(120deg, #193d38, #397b6b);
+  color: white;
+  padding: 35px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  margin-bottom: 12px;
+  font-size: 27px;
+}
+
+.welcome p {
+  color: #dcebe0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #193d3810;
+}
+
+.card h3 {
+  color: #84918a;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.card h1,
+.card h2 {
+  color: #287a70;
+}
+
+/* FORM */
+
+.box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px #193d3810;
+}
+
+.box h3 {
+  margin-bottom: 20px;
+  color: #193d38;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #52645e;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce5dd;
+  border-radius: 7px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #397b6b;
+}
+
+textarea {
+  min-height: 80px;
+}
+
+button {
+  background: #397b6b;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #193d38;
+}
+
+/* TABLE */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+th {
+  background: #193d38;
+  color: white;
+  padding: 13px;
+  text-align: left;
+}
+
+td {
+  padding: 13px;
+  border-bottom: 1px solid #e6ece6;
+}
+
+tr:hover td {
+  background: #f5f9f5;
+}
+
+td a {
+  color: #287a70;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* LOGIN */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #193d38, #397b6b);
+}
+
+.login-box {
+  background: white;
+  width: 380px;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 10px 35px #0002;
+}
+
+.login-box h1 {
+  color: #193d38;
+  text-align: center;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  text-align: center;
+  color: #84918a;
+  margin-bottom: 25px;
+}
+
+.login-box button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.error {
+  color: #b94c40;
+  background: #fff0ed;
+  padding: 12px;
+  border-radius: 7px;
+  margin-bottom: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .box {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 650px;
+  }
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  button {
+    display: none !important;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .box {
+    box-shadow: none;
+  }
+}
